@@ -38,7 +38,7 @@ Video: HyperFrames (build and render videos as HTML compositions)
 - `motion-graphics-styles` — eight ready-made prompts (Paper Cut-Out, Particles, Liquid Glass, Kinetic Type, Isometric, Flat Vector, Risograph, 8-Bit) that build a playable, MP4-exportable HTML animation from a topic.
 
 Video: LogicManse Publications
-- `logicmanse-promo-video` — build and publish a LogicManse Publications title's promo video end to end: cue sheets, HyperFrames render, ElevenLabs voiceover, timestamped files, thumbnail, Drive link, Metricool post to all networks with AI-content flags.
+- `logicmanse-promo-video` — build and publish a LogicManse Publications title's promo video end to end: cue sheets, HyperFrames render, ElevenLabs voiceover, timestamped files, thumbnail, Drive link, Metricool post to all networks with AI-content flags. Also narrated story videos (vidIQ scenes, karaoke captions, story cues) that end in a storybook bridge into the Leia books. See its `README.md` for capabilities, inputs and outputs.
 
 Video: iterative build loop
 - `cook` — the Cook Loop (from github.com/Leonxlnx/cook, MIT): long autonomous build-render-critique runs that match reference images or videos against a numeric bar. Asks all questions once at intake, then works unattended and holds the final render until you approve the stills.
