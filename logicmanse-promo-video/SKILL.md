@@ -118,3 +118,36 @@ Runs every day at about 4 AM (the app must be open or it runs at next launch). I
 - **Drive in sync:** every video/thumbnail used in a post must exist stamped in `Social Posts\<theme>\` and be recorded in the row's `drive_file`.
 - Metricool `media` accepts a Drive link or any public URL; a Metricool `static.metricool.com` URL from an earlier post can be reused for a new pin of the same asset.
 - Pinterest image pins want portrait art (about 2:3); resize covers with Pillow to 1200 px wide. Video pins accept 9:16 and 1:1.
+
+## 19. Narrated story videos that lead into the Leia books (proven on "The Boy, the Bear and the Three Berries", Nov 2026)
+Code: `ftf-video-engine/stories/<story>/` (cook loop + `cinematic` skill). Outputs: OneDrive `claude\leia-stories\<story>\`.
+- **Ani's review gates:** key stills, then a draft, then the final render. Each round's feedback is logged in `cook/ROUNDS.md`.
+- **Voiceover first.** Transcribe with word timestamps (faster-whisper small; Hugging Face is blocked in the cloud, so fetch the CT2 model from npm). Every beat, mouth movement and caption is timed to the words.
+- **vidIQ scenes (Ani chose them for story videos, so section 15's free-first rule doesn't apply here):**
+  - Render our own 2D scene, take a *clean* still per beat with `render.mjs --clean --stills`, and avoid frames that are mid-transition, which ghost.
+  - Make one image-to-video clip per beat: `minimax-h3`, 768p, 16:9, 4–11 s, about 7.5 credits per second. Prompt pattern: "Hand-drawn 2D animated film in the exact style of the start frame … one action … Keep the characters' designs, colors and proportions exactly as in the start frame. No speech, no narration, no text."
+  - Starting from our own frames keeps characters on-model across all 23 clips. A 2.5-minute story is about 23 clips and about 1,100 credits; test one clip first and state the total before the batch.
+  - Limits: 5 open upload links at a time (upload in batches of 5), and about 10 generation jobs at a time.
+  - The Default cloud environment allows `mcp.vidiq.com` and `videogen.vidiq.com` (the clip download host).
+  - Record every clip (slot, start frame, job, url) in `vidiq/clips.json`.
+- **Assembly:**
+  - Trim and crop each clip to its slot and hold the last frame if it is short.
+  - Render captions and cues as a *transparent* layer (PNG frames to qtrle `.mov`) and overlay it on the clips.
+  - Lay the score and voiceover bed underneath, and loudness-normalise once to −16 LUFS.
+- **Karaoke captions (Ani asked for these):**
+  - Words come from the transcript. A gold pill glides word to word (ease-out over about 0.16 s, slight pop) and spoken words turn gold.
+  - The dark text must follow the pill, not the timing, or the next word goes dark before the pill reaches it.
+  - Run a ×1.5 word gap and a soft dark band behind the line so it reads over any picture.
+- **Story cues (Ani asked for these):**
+  - Ink-outlined idea bulbs, hearts, sparkles, berry-share thought bubbles, anger marks, steam, question marks, and +1 / 1 + 1 + 1 counters.
+  - Each pops in with an overshoot on the matching spoken word.
+  - Place cues from the generated clip frames, not the source stills, because vidIQ moves the camera.
+- **Ending: storybook bridge, then a two-zone CTA (Ani's rule).** Never hard-cut from the story to a promo, and never cover Leia.
+  - Cut the story after the last caption and before its fade. That last frame becomes the right page of an open storybook, with "The End" on the left page.
+  - The page turns with a paper sound. Its back reads "Loved this story? A real-life animal friend is waiting on the next page…". The new right page is frame 1 of Leia's vidIQ clip, and the camera pushes into it.
+  - Leia then gets about 4 s full frame. Her hook text sits in the sky and fades *before* anything moves.
+  - Her clip then glides into a framed left zone and keeps playing. The LogicManse card, covers and "Visit logicmanse.ca" button live only in the right zone.
+  - Music crossfades 0.8 s into the friends' theme, with a chime when Leia's page lands. Check that the ending's music sits within about 2 dB of the voiced sections.
+  - Check a stills sheet across the whole ending for overlaps before rendering.
+  - Template and checklist: `ftf-video-engine/stories/three-berries/cta/` (README, `config.js`, `cta.html`, `render-cta.mjs`). A new story only changes `config.js` and the Leia clip.
+- **Sizes:** `device_commit_files` takes at most 25 MB per file. Deliver a crf 27–29 copy (about 23 MB for 2.5 minutes at 1080p) and keep the crf 20 master in `build/`.
