@@ -8,7 +8,7 @@ function Has($c) { [bool](Get-Command $c -ErrorAction SilentlyContinue) }
 function RefreshPath {
   $env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User') + ";$HOME\.local\bin"
 }
-function Winget($id) { winget install --id $id -e --silent --accept-package-agreements --accept-source-agreements }
+function Install-Pkg($id) { winget.exe install --id $id -e --silent --accept-package-agreements --accept-source-agreements }
 function FfmpegMajor { try { ((ffmpeg -version 2>$null | Select-Object -First 1) -replace '^ffmpeg version [^0-9]*(\d+).*','$1') -as [int] } catch { 0 } }
 function Ok($m)  { Write-Host "  [ok]  $m" -ForegroundColor Green }
 function Bad($m) { Write-Host "  [!!]  $m" -ForegroundColor Yellow; $script:fail = $true }
@@ -20,12 +20,12 @@ RefreshPath
 if (-not $Check) {
   if (-not (Has winget)) { Write-Host "winget not found: update 'App Installer' from the Microsoft Store, then rerun."; exit 1 }
   Write-Host "== system tools (winget)"
-  if (-not (Has git))    { Winget 'Git.Git' }
-  if (-not (Has node))   { Winget 'OpenJS.NodeJS.LTS' }
-  if (-not (Has uv))     { Winget 'astral-sh.uv' }
-  if ((FfmpegMajor) -lt 7) { Winget 'Gyan.FFmpeg' }
-  if (-not (Has blender)) { Winget 'BlenderFoundation.Blender' }
-  if (-not $NoLatex -and -not (Has latex)) { Winget 'MiKTeX.MiKTeX' }
+  if (-not (Has git))    { Install-Pkg 'Git.Git' }
+  if (-not (Has node))   { Install-Pkg 'OpenJS.NodeJS.LTS' }
+  if (-not (Has uv))     { Install-Pkg 'astral-sh.uv' }
+  if ((FfmpegMajor) -lt 7) { Install-Pkg 'Gyan.FFmpeg' }
+  if (-not (Has blender)) { Install-Pkg 'BlenderFoundation.Blender' }
+  if (-not $NoLatex -and -not (Has latex)) { Install-Pkg 'MiKTeX.MiKTeX' }
   RefreshPath
 
   Write-Host "== Python tools (uv)"
