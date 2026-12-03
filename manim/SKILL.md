@@ -9,9 +9,12 @@ Manim Community v0.22+ renders scenes written in Python to video.
 
 ## 1. Setup (once per machine)
 
-- ffmpeg 7+ on `PATH`. Linux system libs: `libpango1.0-dev libcairo2-dev pkg-config python3-dev build-essential`. macOS: `brew install cairo pango pkg-config`. Windows: use `uv`/`pip` wheels; they bundle what is needed.
-- `uv venv --python 3.12 .venv && uv pip install manim` (or `pip install manim`), then call it as `python -m manim` if `manim` is not on `PATH`.
-- Optional LaTeX (TeX Live / MiKTeX) for `Tex` and `MathTex` only. Without it use `Text` and `MarkupText`. Check with `manim checkhealth`.
+Linux (apt) or macOS (Homebrew): `bash <skill base directory>/scripts/setup.sh` (add `--no-latex` to skip LaTeX). It is idempotent: installs the Pango/Cairo libs, LaTeX, ffmpeg 7+ (a static build into `~/.local/opt/ffmpeg7/bin` when the system one is older), and Manim in `~/.local/opt/manim/venv` with `~/.local/bin/manim`. Then put `~/.local/opt/ffmpeg7/bin` and `~/.local/bin` first on `PATH`.
+
+Windows: use WSL and the script above, or install ffmpeg 7+ and MiKTeX, then `uv venv --python 3.12 .venv` and `uv pip install manim`.
+
+- Call `python -m manim` if `manim` is not on `PATH`.
+- LaTeX is needed only for `Tex` and `MathTex`. Without it use `Text` and `MarkupText`. Check with `manim checkhealth`.
 
 ## 2. Workflow
 
