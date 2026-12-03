@@ -6,7 +6,7 @@ One row per (asset_key, network). Commands:
   inventory.py check ASSET_KEY NETWORK   exit 1 + prints the row if already posted/scheduled (use BEFORE scheduling)
   inventory.py upsert '<json row>'       insert/replace the row for (asset_key, network)
   inventory.py render                    rewrite social-inventory.md and social-inventory.csv from the JSON
-  inventory.py gaps                      list every (asset_key, network) of the 5 networks that has no live row
+  inventory.py gaps                      list every (asset_key, network) of the 4 Metricool networks that has no live row (Instagram is fed by Facebook)
 Row fields: asset_key, book, title, kind, network, status (PUBLISHED|SCHEDULED|PLANNED|FAILED|LEGACY),
   when (America/New_York, YYYY-MM-DD HH:MM), metricool_id, url, source (metricool|legacy), drive_file,
   board, ai_flag (true/false/n-a), notes
@@ -16,7 +16,7 @@ from pathlib import Path
 
 DIR = Path(r"C:\Users\aniph\OneDrive\claude\LogicManse Social Inventory")
 DATA = DIR / "social-inventory.json"
-NETWORKS = ["facebook", "instagram", "tiktok", "youtube", "pinterest"]
+NETWORKS = ["facebook", "tiktok", "youtube", "pinterest"]  # Instagram is fed by the linked Facebook Page
 COLS = ["asset_key", "book", "title", "kind", "network", "status", "when", "url", "source", "board", "ai_flag", "metricool_id", "drive_file", "notes"]
 LIVE = {"PUBLISHED", "SCHEDULED", "PLANNED"}
 
@@ -71,7 +71,7 @@ def main():
                 assets[r["asset_key"]]["_kind"] = r.get("kind", "")
         for k, nets in sorted(assets.items()):
             if k.startswith(("legacy-", "backfill-")): continue  # pre-Metricool or Pinterest-only backfills
-            need = ["facebook", "instagram", "pinterest"] if nets.get("_kind") == "image" else NETWORKS  # image posts skip TikTok/YouTube
+            need = ["facebook", "pinterest"] if nets.get("_kind") == "image" else NETWORKS  # image posts skip TikTok/YouTube
             miss = [n for n in need if nets.get(n) not in LIVE]
             if miss: print(f"{k}: missing {', '.join(miss)}")
         return
