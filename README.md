@@ -46,6 +46,9 @@ Video: iterative build loop
 Video: code-rendered film styles
 - `lemo-opuscar` — make a short film in one of ~100 code-rendered styles (Impasto, Ukiyo-e, Exploded Teardown, etc.): the agent directs, draws, scores and mixes it. By Lemomo / LemoLab (docs CC BY-NC 4.0, code MIT; see `CREDITS.md`, personal use only, don't publish). Downloads the style library to `~/lemo-opuscar` on first use. Needs Node 20+, ffmpeg 7+, Python 3.11+; `sh scripts/setup.sh deps voice music` for the voice and music tiers.
 
+Video: math and diagram animation
+- `manim` — precise math, graph, equation and diagram animation with Manim Community (Python), draft and final renders, vertical cut for Shorts. Needs ffmpeg 7+ and Pango/Cairo libs; LaTeX only for `Tex`/`MathTex`.
+
 Video: 2D animated long-form
 - `reachmora-2d-longform` — make 3, 5, 10 or 15 minute faceless 2D animated YouTube videos (ink-on-paper cartoon style): pitches 10 ideas, writes the script, then turns your voiceover into a finished 1080p MP4 with code-drawn characters, music and SFX. By ReachMora (keep the credit in `CREDITS.md`). Needs ffmpeg and `scripts/setup.sh` (pip packages plus a ~460 MB speech model from GitHub).
 - `voicestudio` — drive a running VoiceStudio backend (github.com/debpalash/VoiceStudio v0.5.8, AGPL-3.0, `LICENSE` included): local text-to-speech with saved or designed voices, transcription, dubbing and narration via its REST API or MCP server at `localhost:3900`. Needs the VoiceStudio app/backend running; the skill never downloads models or switches to a hosted provider without your say-so. (The project's `voicestudio-maintainer` skill is for contributing to its code and was not added.)
