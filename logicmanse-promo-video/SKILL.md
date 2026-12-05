@@ -64,7 +64,7 @@ Every deliverable (final video, social copy, thumbnail, voiceover, cue sheets) g
 - Post text: hook line, what's inside, buy link, the A/B poll, hashtags. Do not claim anything the book doesn't contain.
 - Don't automate Instagram/TikTok cover edits afterward: not possible from the web or Metricool once published.
 - **One `createScheduledPost` per network** (not one post with all providers) so each gets its own caption, link treatment and hashtag set. Save all the captions first as a stamped `<name>-social-copy_<stamp>.md` next to the video.
-- `youtubeData`: set `category` (`HOWTO_STYLE` for recipes, `EDUCATION` for workbooks, `ENTERTAINMENT` for coloring/activity books) and 8-10 `tags` (topic, title, `logicmanse`, `shorts`). `madeForKids: true` only for children's titles (Leia); cook books and log books are `false`. Title ends with `#shorts`. On TikTok set `title` and `commercialContentOwnBrand: true` (we promote our own book).
+- `youtubeData`: set `category` (`HOWTO_STYLE` for recipes, `EDUCATION` for workbooks, `ENTERTAINMENT` for coloring/activity books) and 8-10 `tags` (topic, title, `logicmanse`, `shorts`). `madeForKids: false` for cook books, log books and **the narrated Leia story videos**, which are for all ages (Ani, 2026-12-05): keep their titles, descriptions, tags and hashtags free of "for kids", "kids story" and age ranges. Other Leia book promos keep `madeForKids: true` unless Ani says otherwise. Shorts titles end with `#shorts`; a story's wide film goes up as a regular video (`type: "video"`), not a Short. On TikTok set `title` and `commercialContentOwnBrand: true` (we promote our own book).
 
 ## 12. CTA site link: verify before every post
 The CTA must point to the title's own page on logicmanse.ca, never a guess.
@@ -142,6 +142,7 @@ Code: `ftf-video-engine/stories/<story>/` (cook loop + `cinematic` skill). Outpu
   - Ink-outlined idea bulbs, hearts, sparkles, berry-share thought bubbles, anger marks, steam, question marks, and +1 / 1 + 1 + 1 counters.
   - Each pops in with an overshoot on the matching spoken word.
   - Place cues from the generated clip frames, not the source stills, because vidIQ moves the camera.
+- **Ending order (Ani, 2026-12-04/05): keep the audience.** Story → like/subscribe/comment card with the narrator's line (fades in over the story's last frame) → back to the open book at "The End" → Leia's storybook bridge and two-zone book card → on the YouTube cut only, an end screen in the same scene: Leia's clip shrinks into a 620x349 "watch next" slot, with a 296 px subscribe circle and a second 620x349 slot, for YouTube's own end-screen elements (set in YouTube Studio after upload; Metricool cannot). Engine: `stories/_engine/ending/` with `story.cta` and `story.endscreen`; details in the `kids-story-studio` skill, stage 8.
 - **Ending: storybook bridge, then a two-zone CTA (Ani's rule).** Never hard-cut from the story to a promo, and never cover Leia.
   - Cut the story after the last caption and before its fade. That last frame becomes the right page of an open storybook, with "The End" on the left page.
   - The page turns with a paper sound. Its back reads "Loved this story? A real-life animal friend is waiting on the next page…". The new right page is frame 1 of Leia's vidIQ clip, and the camera pushes into it.
