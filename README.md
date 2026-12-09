@@ -53,6 +53,7 @@ Video: stack, 3D, product promos and audio analysis
 - `video-stack` — which tool for which video, plus one-command setup and check for the whole machine (`scripts/setup-unix.sh`, `scripts/setup-windows.ps1`) and `TOMORROW.md`, the run-this-first checklist.
 - `blender-mcp` — drive Blender through MCP for Blender (ahujasid/mcp-for-blender, GPL-3.0): scenes, materials, cameras, animation, renders; telemetry off. Needs Blender open with the addon connected.
 - `video-shotcraft` — thin wrapper for Vincentwei1021/video-shotcraft (Apache-2.0): Remotion product promos from page captures and 124 shot recipes. Fetches the reviewed commit to `~/video-shotcraft`; see `NOTICE.md` (Remotion licence).
+- `scroll-craft` — thin wrapper for nateherkai/scroll-craft (MIT): premium scroll-driven websites (video scrubs with scroll, pinned sections, layered hero) with a design standard and a headless-browser check. Fetches the reviewed commit to `~/scroll-craft`; see `NOTICE.md`. For site work, not video production.
 - `librosa` — beat, tempo and onset times for beat-synced cuts (`scripts/beats.py` writes JSON).
 
 Video: 2D animated long-form

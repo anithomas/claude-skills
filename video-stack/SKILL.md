@@ -15,6 +15,7 @@ description: Set up, check and choose between the video-production tools on this
 | 3D scene, product turntable, camera moves | `blender-mcp` |
 | Film in a named art style (oil painting, ukiyo-e...) | `lemo-opuscar` |
 | Cut to the beat, tempo, onsets | `librosa` |
+| Cinematic scroll-driven website (e.g. a book landing page) | `scroll-craft` |
 | Sound design passes | `video-sound-design-editor` |
 | Kids stories, recipe shorts | the ftf-video-engine skills |
 
