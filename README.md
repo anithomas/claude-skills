@@ -19,6 +19,9 @@ General
 - `detox` — audits your Claude setup (interface, memory, skills, connectors, scheduled tasks) and shows one checklist page; changes only what you tick (from the Claude 15 tips kit).
 - `find-skills` — discover and install skills via the `npx skills` CLI (from vercel-labs/skills).
 
+Courses: MathTest Trail
+- `add-mathtest-course` — add a complete new course (e.g. "add SBI4U") to the MathTest Trail portal at the chemistry standard. Backup copy of the skill saved on claude.ai, kept here so it can be restored from GitHub: change the claude.ai skill first, then copy its `SKILL.md` here. Needs a clone of `anithomas/mathtest`, which holds its scripts and `docs/COURSE-STANDARD.md`.
+
 Video: sound design
 - `video-sound-design-editor` — three-pass sound design (whooshes, textures, risers/hits) with level targets.
 
